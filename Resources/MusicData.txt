@@ -1,0 +1,16 @@
+# Популярные жанры
+Рок
+Поп
+Джаз
+Классическая музыка
+
+# Известные исполнители
+The Beatles
+Queen
+Michael Jackson
+Lana Del Rey
+
+# Новые релизы
+Imagine Dragons — Eyes Closed
+Billie Eilish — The Greatest
+Артик и Асти — Мир не делится

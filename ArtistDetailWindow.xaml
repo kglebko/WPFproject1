@@ -1,0 +1,81 @@
+﻿<Window x:Class="MusicLibraryApp.ArtistDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Информация об артисте" Width="700"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" Height="690.4">
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFDF6FF" Offset="0.0"/>
+            <GradientStop Color="#FFFFD1FF" Offset="0.25"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid>
+        <Border CornerRadius="15" Background="White" Padding="15" Margin="50"
+                BorderBrush="#DD76FD" BorderThickness="2">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    
+                    <TextBlock x:Name="ArtistNameText" FontSize="20" FontWeight="Bold"
+                               Foreground="#DD76FD" TextAlignment="Center"/>
+                    
+
+                    <TextBlock x:Name="ArtistGenreText" Margin="0,5,0,0" 
+                               Foreground="#FF60D5" FontWeight="SemiBold" TextAlignment="Center"/>
+
+                    <Border Margin="0,10,0,10" CornerRadius="10" BorderThickness="2"
+                            BorderBrush="#FFBF93" Width="300" HorizontalAlignment="Center">
+                        <Image x:Name="ArtistPhoto" Stretch="UniformToFill" ClipToBounds="True"/>
+                    </Border>
+
+
+                    <TextBlock x:Name="ArtistDescriptionText" TextWrapping="Wrap" Margin="0,5,0,15"
+                               Foreground="#FF60D5" FontSize="14" TextAlignment="Center"/>
+
+                    <TextBlock Text="Прослушивания за год" 
+                               FontSize="16" FontWeight="SemiBold" Foreground="#DD76FD"
+                               HorizontalAlignment="Center" Margin="0,10,0,5"/>
+
+                    <Border Height="207" Background="WhiteSmoke" CornerRadius="10"
+        BorderBrush="#FFBF93" BorderThickness="1" Padding="10" Margin="0,0,0,10" RenderTransformOrigin="0.503,0.624" Width="539">
+                        <Canvas>
+                            <Line X1="40" Y1="10" X2="40" Y2="140" Stroke="Black" StrokeThickness="1"/>
+                            <Line X1="40" Y1="140" X2="500" Y2="140" Stroke="Black" StrokeThickness="1"/>
+
+                            <TextBlock Text="Прослушивания (млн)" Foreground="DarkViolet" FontWeight="Bold" FontSize="12"
+                   Canvas.Left="41" Canvas.Top="0" Width="138"/>
+
+                            <TextBlock Text="0" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="5" Canvas.Top="132"/>
+                            <TextBlock Text="20" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="5" Canvas.Top="104"/>
+                            <TextBlock Text="40" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="5" Canvas.Top="76"/>
+                            <TextBlock Text="60" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="5" Canvas.Top="48"/>
+                            <TextBlock Text="80" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="5" Canvas.Top="20"/>
+                            <TextBlock Text="100" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="5" Canvas.Top="0"/>
+
+                            <TextBlock Text="1" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="40" Canvas.Top="145"/>
+                            <TextBlock Text="2" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="80" Canvas.Top="145"/>
+                            <TextBlock Text="3" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="120" Canvas.Top="145"/>
+                            <TextBlock Text="4" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="160" Canvas.Top="145"/>
+                            <TextBlock Text="5" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="200" Canvas.Top="145"/>
+                            <TextBlock Text="6" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="240" Canvas.Top="145"/>
+                            <TextBlock Text="7" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="280" Canvas.Top="145"/>
+                            <TextBlock Text="8" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="320" Canvas.Top="145"/>
+                            <TextBlock Text="9" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="360" Canvas.Top="145"/>
+                            <TextBlock Text="10" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="400" Canvas.Top="145"/>
+                            <TextBlock Text="11" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="440" Canvas.Top="145"/>
+                            <TextBlock Text="12" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="480" Canvas.Top="145"/>
+
+                            <TextBlock Text="Месяцы" Foreground="DarkViolet" FontWeight="Bold" FontSize="12" Canvas.Left="240" Canvas.Top="160" TextAlignment="Center"/>
+
+                            <Polyline Points="40,130 80,100 120,110 160,80 200,60 240,40 280,70 320,50 360,30 400,60 440,40 480,20"
+                  Stroke="DarkViolet" StrokeThickness="2" Fill="Transparent"/>
+                        </Canvas>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

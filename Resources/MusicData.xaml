@@ -1,0 +1,34 @@
+<FlowDocument xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Paragraph FontSize="22" FontWeight="Bold" Foreground="DarkBlue">
+        Музыкальные направления
+    </Paragraph>
+
+    <List MarkerStyle="Decimal">
+        <ListItem><Paragraph>Рок</Paragraph></ListItem>
+        <ListItem><Paragraph>Поп</Paragraph></ListItem>
+        <ListItem><Paragraph>Джаз</Paragraph></ListItem>
+        <ListItem><Paragraph>Классика</Paragraph></ListItem>
+    </List>
+
+    <Table CellSpacing="5">
+        <Table.Columns>
+            <TableColumn Width="200"/>
+            <TableColumn Width="200"/>
+        </Table.Columns>
+
+        <TableRowGroup>
+            <TableRow>
+                <TableCell><Paragraph FontWeight="Bold">Исполнитель</Paragraph></TableCell>
+                <TableCell><Paragraph FontWeight="Bold">Жанр</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><Paragraph>Queen</Paragraph></TableCell>
+                <TableCell><Paragraph>Рок</Paragraph></TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell><Paragraph>Michael Jackson</Paragraph></TableCell>
+                <TableCell><Paragraph>Поп</Paragraph></TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+</FlowDocument>
