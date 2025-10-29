@@ -90,6 +90,15 @@
                     </LinearGradientBrush>
                 </Button.Background>
             </Button>
+            
+            <Button Content="Найти" Click="Find_Click"
+                    Margin="5" Padding="12,6" FontWeight="SemiBold" Foreground="White"
+                    Width="100" Height="40" Background="#DD76FD"/>
+
+            <Button Content="Заменить" Click="Replace_Click"
+                    Margin="5" Padding="12,6" FontWeight="SemiBold" Foreground="White"
+                    Width="100" Height="40" Background="#FF60D5"/>
+            
         </StackPanel>
 
         <Border Grid.Row="3" Margin="10" CornerRadius="10" Background="WhiteSmoke">
@@ -97,8 +106,7 @@
                 <RichTextBox x:Name="TextDisplay" IsReadOnly="True" FontSize="16" BorderThickness="0"/>
             </ScrollViewer>
         </Border>
-
-
+        
         <WebBrowser x:Name="HtmlViewer" Grid.Row="3" Margin="10" Visibility="Collapsed"/>
     </Grid>
 </Page>

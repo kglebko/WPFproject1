@@ -7,7 +7,7 @@ using System.Windows.Media.Animation;
 using System.Windows;
 using System.Linq;
 using System;
-
+using System.Text.RegularExpressions;
 
 namespace MusicLibraryApp.Pages
 {
@@ -184,5 +184,52 @@ namespace MusicLibraryApp.Pages
 
             transform.BeginAnimation(TranslateTransform.XProperty, animation);
         }
+        
+        private void Find_Click(object sender, RoutedEventArgs e)
+        {
+            string searchText = InputDialog.Show("Введите текст для поиска:", "Найти");
+            if (string.IsNullOrEmpty(searchText)) return;
+
+            HighlightText(searchText);
+        }
+
+        private void Replace_Click(object sender, RoutedEventArgs e)
+        {
+            string searchText = InputDialog.Show("Введите текст для поиска:", "Заменить - Найти");
+            if (string.IsNullOrEmpty(searchText)) return;
+
+            string replaceText = InputDialog.Show("Введите текст для замены:", "Заменить - Ввод");
+            if (replaceText == null) return;
+
+            TextRange documentRange = new TextRange(TextDisplay.Document.ContentStart, TextDisplay.Document.ContentEnd);
+            documentRange.Text = Regex.Replace(documentRange.Text, Regex.Escape(searchText), replaceText, RegexOptions.IgnoreCase);
+
+            HighlightText(replaceText); 
+            MessageBox.Show("Замена завершена.", "Заменить");
+        }
+
+        private void HighlightText(string searchText)
+        {
+            TextRange documentRange = new TextRange(TextDisplay.Document.ContentStart, TextDisplay.Document.ContentEnd);
+            documentRange.ClearAllProperties(); 
+
+            TextPointer pointer = TextDisplay.Document.ContentStart;
+
+            while (pointer.CompareTo(TextDisplay.Document.ContentEnd) < 0)
+            {
+                if (pointer.GetPointerContext(LogicalDirection.Forward) == TextPointerContext.Text)
+                {
+                    string textRun = pointer.GetTextInRun(LogicalDirection.Forward);
+                    foreach (Match match in Regex.Matches(textRun, Regex.Escape(searchText), RegexOptions.IgnoreCase))
+                    {
+                        TextPointer start = pointer.GetPositionAtOffset(match.Index);
+                        TextPointer end = start.GetPositionAtOffset(match.Length);
+                        new TextRange(start, end).ApplyPropertyValue(TextElement.BackgroundProperty, Brushes.Yellow);
+                    }
+                }
+                pointer = pointer.GetNextContextPosition(LogicalDirection.Forward);
+            }
+        }
+        
     }
 }

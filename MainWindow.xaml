@@ -14,23 +14,38 @@
 
     <DockPanel>
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="_Файл" Width="52" Height="20">
+            <MenuItem Header="_Файл">
                 <MenuItem Header="Выход" Click="Exit_Click"/>
             </MenuItem>
             <MenuItem Header="_Навигация">
                 <MenuItem Header="Главная" Click="GoHome_Click"/>
                 <MenuItem Header="Артисты" Click="GoArtists_Click"/>
                 <MenuItem Header="Альбомы" Click="GoAlbums_Click"/>
+                <MenuItem Header="Справка" Click="GoInfo_Click"/>
                 <MenuItem Header="Полноэкранный" Click="Fullscreen_Click"/>
             </MenuItem>
         </Menu>
+        
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
-                <Button Content="Главная" Click="GoHome_Click" Width="76"/>
-                <Button Content="Артисты" Click="GoArtists_Click" Width="76"/>
-                <Button Content="Альбомы" Click="GoAlbums_Click" Width="76"/>
+                <Button Content="Главная" Click="GoHome_Click" Width="80"/>
+                <Button Content="Артисты" Click="GoArtists_Click" Width="80"/>
+                <Button Content="Альбомы" Click="GoAlbums_Click" Width="80"/>
+                <Button Content="Справка" Click="GoInfo_Click" Width="80"/>
             </ToolBar>
         </ToolBarTray>
-        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+        
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden">
+            <Frame.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Главная" Click="GoHome_Click"/>
+                    <MenuItem Header="Артисты" Click="GoArtists_Click"/>
+                    <MenuItem Header="Альбомы" Click="GoAlbums_Click"/>
+                    <Separator/>
+                    <MenuItem Header="Справка" Click="GoInfo_Click"/>
+                    <MenuItem Header="Выход" Click="Exit_Click"/>
+                </ContextMenu>
+            </Frame.ContextMenu>
+        </Frame>
     </DockPanel>
 </Window>
