@@ -3,20 +3,43 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <Style TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
-        </Style>
-        <Style TargetType="Button">
-            <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
-        </Style>
-        <Style TargetType="MenuItem">
-            <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
-        </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
-        </Style>
-        <Style TargetType="RichTextBox">
-            <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
-        </Style>
+        <ResourceDictionary>
+            <Style TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
+            </Style>
+            <Style TargetType="MenuItem">
+                <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
+            </Style>
+            <Style TargetType="TextBox">
+                <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
+            </Style>
+            <Style TargetType="RichTextBox">
+                <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
+            </Style>
+            
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary>
+                    <LinearGradientBrush x:Key="PageBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FFFDF6FF" Offset="0.0"/>
+                        <GradientStop Color="#FFFFF0FF" Offset="0.5"/>
+                    </LinearGradientBrush>
+
+                    <SolidColorBrush x:Key="AccentBrush" Color="#DD76FD"/>
+
+                    <Style x:Key="CardBorderStyle" TargetType="Border">
+                        <Setter Property="CornerRadius" Value="10"/>
+                        <Setter Property="Background" Value="White"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                        <Setter Property="BorderThickness" Value="2"/>
+                        <Setter Property="Padding" Value="8"/>
+                    </Style>
+                    
+                    <FontFamily x:Key="AppOpenSans">/Resources/Fonts/#Open Sans</FontFamily>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

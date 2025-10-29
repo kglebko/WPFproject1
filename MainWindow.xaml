@@ -20,6 +20,7 @@
             <MenuItem Header="_Навигация">
                 <MenuItem Header="Главная" Click="GoHome_Click"/>
                 <MenuItem Header="Артисты" Click="GoArtists_Click"/>
+                <MenuItem Header="Альбомы" Click="GoAlbums_Click"/>
                 <MenuItem Header="Полноэкранный" Click="Fullscreen_Click"/>
             </MenuItem>
         </Menu>
@@ -27,6 +28,7 @@
             <ToolBar>
                 <Button Content="Главная" Click="GoHome_Click" Width="76"/>
                 <Button Content="Артисты" Click="GoArtists_Click" Width="76"/>
+                <Button Content="Альбомы" Click="GoAlbums_Click" Width="76"/>
             </ToolBar>
         </ToolBarTray>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>

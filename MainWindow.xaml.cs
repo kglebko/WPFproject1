@@ -13,6 +13,8 @@ namespace MusicLibraryApp
         private void Exit_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
         private void GoHome_Click(object sender, RoutedEventArgs e) => MainFrame.Navigate(new Pages.HomePage());
         private void GoArtists_Click(object sender, RoutedEventArgs e) => MainFrame.Navigate(new Pages.ArtistsPage());
+        
+        private void GoAlbums_Click(object sender, RoutedEventArgs e)  => MainFrame.Navigate(new Pages.AlbumsPage());
 
         private void Fullscreen_Click(object sender, RoutedEventArgs e)
         {
@@ -27,5 +29,20 @@ namespace MusicLibraryApp
                 WindowState = WindowState.Normal;
             }
         }
+        
+        protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+
+            if (e.Key == System.Windows.Input.Key.F11)
+                Fullscreen_Click(this, null);
+
+            if (e.Key == System.Windows.Input.Key.Escape)
+            {
+                WindowStyle = WindowStyle.SingleBorderWindow;
+                WindowState = WindowState.Normal;
+            }
+        }
+
     }
 }

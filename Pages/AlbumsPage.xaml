@@ -1,0 +1,50 @@
+﻿<Page x:Class="MusicLibraryApp.Pages.AlbumsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Альбомы">
+
+    <Grid Background="#FFFDF6FF">
+        <StackPanel Margin="20">
+            <TextBlock Text="Альбомы" FontSize="36" FontWeight="Bold" 
+                       HorizontalAlignment="Center" Margin="0,10,0,20"
+                       Foreground="#DD76FD"/>
+
+            <ListBox x:Name="AlbumsList" FontSize="18" SelectionChanged="AlbumsList_SelectionChanged"
+                     MouseDoubleClick="AlbumsList_MouseDoubleClick"
+                     PreviewMouseWheel="AlbumsList_MouseWheel"
+                     MouseMove="AlbumsList_MouseMove">
+                <ListBoxItem>25 (Adele)</ListBoxItem>
+                <ListBoxItem>Evolve (Imagine Dragons)</ListBoxItem>
+                <ListBoxItem>Happier Than Ever (Billie Eilish)</ListBoxItem>
+                <ListBoxItem>Ghost Stories (Coldplay)</ListBoxItem>
+            </ListBox>
+            
+
+            <TextBlock x:Name="SelectedAlbumText" 
+                       FontSize="18" FontWeight="SemiBold" 
+                       Foreground="#FF60D5" 
+                       Text="Выберите альбом для просмотра информации"
+                       Margin="10"/>
+            
+            <Border x:Name="DropZone"
+                    Background="#FFEFF9FF"
+                    BorderBrush="#DD76FD"
+                    BorderThickness="2"
+                    CornerRadius="10"
+                    Height="100"
+                    Margin="10"
+                    AllowDrop="True"
+                    DragEnter="DropZone_DragEnter"
+                    DragLeave="DropZone_DragLeave"
+                    Drop="DropZone_Drop"
+                    VerticalAlignment="Top">
+                <TextBlock Text="Перетащите сюда альбом для воспроизведения" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           Foreground="#DD76FD" FontWeight="SemiBold"/>
+            </Border>
+
+            
+            
+        </StackPanel>
+    </Grid>
+</Page>
