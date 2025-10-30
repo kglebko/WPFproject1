@@ -1,0 +1,7 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource LightBackground}" />
+    <SolidColorBrush x:Key="ForegroundBrush" Color="{DynamicResource LightForeground}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource MainAccent}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{DynamicResource SecondaryAccent}" />
+</ResourceDictionary>

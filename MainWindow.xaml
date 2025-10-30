@@ -23,6 +23,7 @@
                 <MenuItem Header="Альбомы" Click="GoAlbums_Click"/>
                 <MenuItem Header="Справка" Click="GoInfo_Click"/>
                 <MenuItem Header="Полноэкранный" Click="Fullscreen_Click"/>
+                <MenuItem Header="Настройки" Click="GoSettings_Click"/>
             </MenuItem>
         </Menu>
         
@@ -32,6 +33,7 @@
                 <Button Content="Артисты" Click="GoArtists_Click" Width="80"/>
                 <Button Content="Альбомы" Click="GoAlbums_Click" Width="80"/>
                 <Button Content="Справка" Click="GoInfo_Click" Width="80"/>
+                <Button Content="Настройки" Click="GoSettings_Click" Width="80"/>
             </ToolBar>
         </ToolBarTray>
         

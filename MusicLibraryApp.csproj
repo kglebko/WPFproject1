@@ -35,6 +35,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="ClassLibrary1">
+      <HintPath>ClassLibrary1\bin\Debug\net7.0-windows\ClassLibrary1.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
@@ -90,6 +93,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\SettingsPage.xaml" />
+    <Page Include="Resources\Brushes.xaml" />
+    <Page Include="Resources\Colors.xaml" />
+    <Page Include="Resources\Styles.xaml" />
+    <Page Include="Resources\ThemeResources.xaml" />
     <Resource Include="Resources\Artists\adele.jpg" />
     <Resource Include="Resources\Artists\billieeilish.jpg" />
     <Resource Include="Resources\Artists\coldplay.jpg" />
@@ -112,6 +120,9 @@
     </Compile>
     <Compile Include="Pages\HomePage.xaml.cs">
       <DependentUpon>HomePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SettingsPage.xaml.cs">
+      <DependentUpon>SettingsPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
@@ -152,6 +163,12 @@
     <Content Include="Resources\MusicData.html">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="MusicLibrary\MusicLibrary.csproj">
+      <Project>{3f8589b4-93b6-4bf9-bf70-ac01ca7100e4}</Project>
+      <Name>MusicLibrary</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

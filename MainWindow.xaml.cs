@@ -17,6 +17,8 @@ namespace MusicLibraryApp
         private void GoAlbums_Click(object sender, RoutedEventArgs e)  => MainFrame.Navigate(new Pages.AlbumsPage());
         
         private void GoInfo_Click(object sender, RoutedEventArgs e)  => MainFrame.Navigate(new Pages.HelpPage());
+        
+        private void GoSettings_Click(object sender, RoutedEventArgs e)  => MainFrame.Navigate(new Pages.SettingsPage());
 
         private void Fullscreen_Click(object sender, RoutedEventArgs e)
         {

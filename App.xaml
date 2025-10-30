@@ -4,6 +4,7 @@
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
+            <!-- Шрифты для элементов -->
             <Style TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
             </Style>
@@ -19,10 +20,17 @@
             <Style TargetType="RichTextBox">
                 <Setter Property="FontFamily" Value="pack://application:,,,/Fonts/#Open Sans" />
             </Style>
-            
+
             <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Brushes.xaml" />
+                <ResourceDictionary Source="Resources/Styles.xaml" />
+                <ResourceDictionary Source="Resources/ThemeResources.xaml"/>
+                
+                <ResourceDictionary Source="pack://application:,,,/MusicLibrary;component/Themes/Generic.xaml"/>
+                
                 <ResourceDictionary>
-                    <LinearGradientBrush x:Key="PageBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+                    <!--<LinearGradientBrush x:Key="PageBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
                         <GradientStop Color="#FFFDF6FF" Offset="0.0"/>
                         <GradientStop Color="#FFFFF0FF" Offset="0.5"/>
                     </LinearGradientBrush>
@@ -35,8 +43,8 @@
                         <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
                         <Setter Property="BorderThickness" Value="2"/>
                         <Setter Property="Padding" Value="8"/>
-                    </Style>
-                    
+                    </Style>-->
+
                     <FontFamily x:Key="AppOpenSans">/Resources/Fonts/#Open Sans</FontFamily>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
