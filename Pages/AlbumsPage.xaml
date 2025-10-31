@@ -4,6 +4,15 @@
       xmlns:commands="clr-namespace:MusicLibraryApp.Commands"
       Title="Альбомы">
 
+    <Page.InputBindings>
+        <KeyBinding Key="P" Modifiers="Ctrl" Command="commands:CustomCommands.Play"/>
+        <KeyBinding Key="S" Modifiers="Ctrl" Command="commands:CustomCommands.Stop"/>
+        <KeyBinding Key="Y" Modifiers="Ctrl" Command="commands:CustomCommands.Pause"/>
+        <KeyBinding Key="Space" Command="commands:CustomCommands.Pause"/>
+        <MouseBinding MouseAction="LeftDoubleClick" Command="commands:CustomCommands.Play"/>
+    </Page.InputBindings>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
     <Grid Background="#FFFDF6FF">
         <StackPanel Margin="20" PreviewMouseDown="StackPanel_PreviewMouseDown"
                     MouseDown="StackPanel_MouseDown">
@@ -18,6 +27,11 @@
                      MouseDoubleClick="AlbumsList_MouseDoubleClick"
                      PreviewMouseWheel="AlbumsList_MouseWheel"
                      MouseMove="AlbumsList_MouseMove">
+                <ListBox.InputBindings>
+                    <KeyBinding Key="Delete" Command="commands:CustomCommands.DeleteAlbum"/>
+                    <KeyBinding Key="D" Modifiers="Ctrl" Command="commands:CustomCommands.DeleteAlbum"/>
+                </ListBox.InputBindings>
+                
                 <ListBoxItem>25 (Adele)</ListBoxItem>
                 <ListBoxItem>Evolve (Imagine Dragons)</ListBoxItem>
                 <ListBoxItem>Happier Than Ever (Billie Eilish)</ListBoxItem>
@@ -60,6 +74,16 @@
                         </LinearGradientBrush>
                     </Button.Background>
                 </Button>
+                
+                <Button Command="commands:CustomCommands.DeleteAlbum" Content="🗑 Удалить"
+                        Width="100" Height="30" FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="5">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FF6B6B" Offset="0.0"/>
+                            <GradientStop Color="#FF8E8E" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
             </StackPanel>
             
             <Border x:Name="DropZone"
@@ -74,7 +98,15 @@
                     DragLeave="DropZone_DragLeave"
                     Drop="DropZone_Drop"
                     VerticalAlignment="Top">
-                <TextBlock Text="Перетащите сюда альбом для воспроизведения" 
+                <Border.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Command="commands:CustomCommands.Play" Header="Воспроизвести здесь"/>
+                        <MenuItem Command="commands:CustomCommands.Pause" Header="Приостановить"/>
+                        <Separator/>
+                        <MenuItem Command="commands:CustomCommands.DeleteAlbum" Header="Удалить альбом"/>
+                    </ContextMenu>
+                </Border.ContextMenu>
+                <TextBlock Text="Перетащите сюда альбом для воспроизведения (ПКМ для контекстного меню)" 
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Foreground="#DD76FD" FontWeight="SemiBold"/>
             </Border>
@@ -86,8 +118,18 @@
                 <Button Command="ApplicationCommands.Paste" Content="Вставить" Margin="5"/>
                 <Button Command="MediaCommands.Play" Content="Воспроизвести (встроенная)" Margin="5"/>
             </StackPanel>
-
-            <!-- Лог-блок для маршрутизируемых событий -->
+            
+            <Border Margin="10" Padding="10" Background="#FFF0F5FF" BorderBrush="#DD76FD" BorderThickness="1" CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="Горячие клавиши:" FontWeight="Bold" Foreground="#DD76FD"/>
+                    <TextBlock Text="Ctrl+P или Enter - Воспроизведение" FontSize="12" Margin="5,2"/>
+                    <TextBlock Text="Ctrl+S - Стоп" FontSize="12" Margin="5,2"/>
+                    <TextBlock Text="Ctrl+Y или Пробел - Пауза" FontSize="12" Margin="5,2"/>
+                    <TextBlock Text="Delete или Ctrl+D - Удалить альбом" FontSize="12" Margin="5,2"/>
+                    <TextBlock Text="Двойной клик - Воспроизведение" FontSize="12" Margin="5,2"/>
+                </StackPanel>
+            </Border>
+            
             <Border Margin="10" Padding="6"
                     Background="#FFF7F9FF" BorderBrush="#DD76FD"
                     BorderThickness="1" CornerRadius="8">
@@ -106,4 +148,5 @@
 
         </StackPanel>
     </Grid>
+    </ScrollViewer>
 </Page>
